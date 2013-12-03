@@ -1,5 +1,3 @@
-﻿= The protobuf-c Library =
-
 This library is used by the generated code;
 it includes common structures and enums,
 as well as functions that most users of the generated code
@@ -215,7 +213,7 @@ for its initial allocation.  It does exponential resizing.
 To create a `BufferSimple`, use code like:
 
         unsigned char pad[128];
-        ProtobufCBufferSimple buf = PROTOBUF_C_BUFFER_SIMPLE_INIT (pad);
+        ProtobufCBufferSimple simple = PROTOBUF_C_BUFFER_SIMPLE_INIT (pad);
         ProtobufCBuffer *buffer = (ProtobufCBuffer *) &simple;
         protobuf_c_buffer_append (buffer, 6, (unsigned char *) "hi mom");
 You can access the data as buf.len and buf.data. For example,
