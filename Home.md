@@ -21,7 +21,9 @@ It might be easiest to learn with a few [[Examples|examples]].
 To use the system, you should read more
 about [[the code we generate|Generated-Code]].
 To understand how the generated code works,
-read about [# Status
+read about [[the protobuf-c library]]
+
+# Status
 
 - The message serialization and deserialization code has been thoroughly tested.
 - Still designing the Service stuff, so be careful about using it.
