@@ -24,4 +24,4 @@ Of course single-threaded apps are ok.  Many protocols could be implemented with
 
 Another, probably the best, paradigm, is to run `protobuf-c`'s dispatch in a single thread, and allow `protobuf-c` to proxy your response from a different thread.
 
-See our [RPC_Threading] page for more details.
+See our [[RPC Threading]] page for more details.
