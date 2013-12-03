@@ -1,5 +1,3 @@
-# Archive of News
-
 ## Mar 10, 2011
 **protobuf-c 0.15** is released. This is a bug-fix release.
 
@@ -66,7 +64,7 @@
 
 ## Dec 17, 2008
 
-*protobuf-c 0.7* is released.  This is a bug fix release, it does not break any compatibility.
+**protobuf-c 0.7** is released.  This is a bug fix release, it does not break any compatibility.
 
 Bugs fixed:
 - fixes minor compilation issues (see issues 10 and 11 in the tracker)
@@ -74,7 +72,7 @@ Bugs fixed:
 
 ## Nov 30, 2008
 
-*protobuf-c 0.6* is released.  It breaks binary and generated-source compatibility:  you must re-run protoc-c to generate new .pb-c.h and .pb-c.c files.
+**protobuf-c 0.6** is released.  It breaks binary and generated-source compatibility:  you must re-run protoc-c to generate new .pb-c.h and .pb-c.c files.
 
 The new features of 0.6 are:
 - [Default_Values default values](RPC_System]) now set correctly
