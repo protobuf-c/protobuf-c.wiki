@@ -1,7 +1,7 @@
 # Archive of News
 
 ## Mar 10, 2011
-*protobuf-c 0.15* is released. This is a bug-fix release.
+**protobuf-c 0.15** is released. This is a bug-fix release.
 
 - make protobuf_c_message_init() into a function (Issue #49, daveb)
 - Fix for freeing memory after unpacking bytes w/o a default-value. (Andrei Nigmatulin)
@@ -11,7 +11,7 @@
 - provide cmake support and some Windows compatibility (Nikita Manovich)
 
 ## Aug 25, 2010
-*protobuf-c 0.14* is released. It breaks binary and generated-source compatibility: you must re-run protoc-c to generate new .pb-c.h and .pb-c.c files.
+**protobuf-c 0.14** is released. It breaks binary and generated-source compatibility: you must re-run protoc-c to generate new .pb-c.h and .pb-c.c files.
 
 - build fix (missing dependency in test directory)
 - add generation / installation of pkg-config files. (Bobby Powers)
@@ -28,7 +28,7 @@
 - I've created a discussion group for protobuf-c; the main protobuf discussion group is too noisy for me to keep up with. It is here: http://groups.google.com/group/protobuf-c/
 
 ## Mar 17, 2010
-*protobuf-c 0.13* is released
+**protobuf-c 0.13** is released
 
 - Fix for when the number of connections gets too great in RPC. (Leszek Swirski) ( issue #32 )
 - Add --disable-protoc to only build libprotobuf-c (daveb)
@@ -36,7 +36,7 @@
 - use generated initialization function from protobuf_c_message_unpack(), a small optimization (daveb) implement protobuf_c_{client,server}_set_error_handler()
 
 ## Jan 24, 2010
-*protobuf-c 0.12* is released
+**protobuf-c 0.12** is released
 
 - fixes some compilation bugs and big-endian platform issues (thanks, everyone!)
 - adds protobuf_c_message_init() (thanks to Andrei Nigmatulin for this work)
