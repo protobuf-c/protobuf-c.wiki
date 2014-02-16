@@ -27,6 +27,7 @@ us to implement a kind of reflection on the structures.
   Foo__Bar__BazBah *foo__bar__baz_bah__unpack(ProtobufCAllocator  *allocator,
                                               size_t length,
                                               const uint8_t *data);
+  ```
 - Enums values are all uppercase.
 - Stuff we add to your symbol names will also be separated by a
   double-underscore.  For example, the unpack method above.
@@ -41,7 +42,7 @@ extern const ProtobufCMessageDescriptor foo__bar__baz_bah__descriptor;
 ```
 
 For the definitions of the various `Descriptor` structures,
-see the [page.
+see the (TODO: find page this should link to).
 
 # Message Methods
 
@@ -122,7 +123,7 @@ my_bazbah.val2 = "my string";
   ```
 
 For the definitions of `ProtobufCBuffer` and `ProtobufCAllocator`,
-see the [page.
+see the (TODO: find page this should link to).
 
 Finally, note that [Default_Values default-value
 handling](libprotobuf_c]) is a little subtle - it'll probably mostly
