@@ -1,4 +1,4 @@
-﻿summary The RPC system provided by protobuf-c
+﻿The RPC system provided by protobuf-c
 
 # Introduction
 
@@ -10,7 +10,7 @@ because google's internal protocols are tied to their architecture too
 strongly. protobuf-c, by constrast _does_ provide an implementation.
 We will first describe the protocol, and then give an API for using it.
 
-# Components of the protobuf-c RPC Implementation =
+# Components of the protobuf-c RPC Implementation
 
 Remember that a *service* in protocol-buffers are an array of named
 methods, each of which takes a single message input and provides a
@@ -81,15 +81,16 @@ example code.
 The basic gist is:
 
 ```C
-Service *create_client (Location, ServiceDescriptor)
-void     create_server (Port, Service);
+Service *create_client(Location, ServiceDescriptor)
+void     create_server(Port, Service);
 ```
 
 So you see:
 
-- the client connects to the Location and using the message formats
-  given by the ServiceDescriptor.
-- the server binds to the Port and answers requests using the Service.
+- the client connects to the `Location` and using the message formats
+  given by the `ServiceDescriptor`.
+- the server binds to the `Port` and answers requests using the
+  `Service`.
 
 Of course, as usual, C naming conventions are never that short.
 Here's the real functions:
@@ -107,12 +108,12 @@ protobuf_c_rpc_server_new(ProtobufC_RPC_AddressType  type,
                           ProtobufCDispatch         *dispatch);
 ```
 
-We return a ProtobufC_RPC_Server object to allow for additional
+We return a `ProtobufC_RPC_Server` object to allow for additional
 configuration and monitoring of the server.
 
 # Implementing a Service
 
-On the RPC server side closure_data is used by protobuf-c's RPC
+On the RPC server side `closure_data` is used by protobuf-c's RPC
 implementation internally (e.g. for keeping track of request id's) and
 is opaque to the application code that implements the actual underlying
 service:  it must pass it back it to the protobuf-c generated service
