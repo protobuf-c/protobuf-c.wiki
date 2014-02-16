@@ -1,4 +1,4 @@
-# Thread support in protobuf-c
+Thread support in protobuf-c
 
 # Introduction
 

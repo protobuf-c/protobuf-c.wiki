@@ -1,4 +1,4 @@
-# Protocol-Buffer Service C Mapping
+Protocol-Buffer Service C Mapping
 
 # Introduction
 

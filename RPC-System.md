@@ -1,4 +1,5 @@
-﻿#summary The RPC system provided by protobuf-c
+﻿summary The RPC system provided by protobuf-c
+
 # Introduction
 
 Protocol buffers provides a mechanism for defining a "service",

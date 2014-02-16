@@ -1,4 +1,4 @@
-# How to use protobuf-c's RPC in a Multithreading Environment
+How to use protobuf-c's RPC in a Multithreading Environment
 
 # Introduction
 

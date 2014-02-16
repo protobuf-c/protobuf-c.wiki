@@ -1,4 +1,4 @@
-# Protobuf-C's Remote-Procedure-Call (RPC) Programmer's Reference
+Protobuf-C's Remote-Procedure-Call (RPC) Programmer's Reference
 
 # Introduction
 
