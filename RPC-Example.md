@@ -1,4 +1,4 @@
-﻿summary RPC Example
+﻿RPC Example
 
 # A Simple Client and Server
 
