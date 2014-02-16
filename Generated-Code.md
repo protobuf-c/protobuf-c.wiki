@@ -76,12 +76,12 @@ We generate some functions for each message:
 It's a good idea to not modify the unpacked message.  That's because
 we haven't decided exactly whether the message's fields are allocated
 separately or together.  The only thing you can really assume is that
-free_unpacked() will always to the right thing with the return value
-from unpack().
+`free_unpacked()` will always to the right thing with the return value
+from `unpack()`.
 
 In practice, we will never be allocating memory for required and
 optional primitive types, so you CAN modify those values before calling
-free_unpacked().
+`free_unpacked()`.
 
 To make other kinds of changes, make a copy and track your own
 allocations:
@@ -127,7 +127,7 @@ see the (TODO: find page this should link to).
 
 Finally, note that [Default_Values default-value
 handling](libprotobuf_c]) is a little subtle - it'll probably mostly
-work as you expect (it's mostly modeled after the c++ implementation),
+work as you expect (it's mostly modeled after the C++ implementation),
 but it's got a quirk regarding optional string values.  There is no
 "has_field" for a string field.  To determine if a string-field is set
 to the default value, use something like:
@@ -148,9 +148,8 @@ to the actual message object, for services we generate a function that
 creates a `ProtobufCService` from a collection of user-defined methods.
 
 We also define simple functions that invoke each method of a service.
-These functions work if the service is created by
-the `create_service` generated function
-or if the service is instantiated by an RPC system.
+These functions work if the service is created by the `create_service`
+generated function or if the service is instantiated by an RPC system.
 
 Suppose we have a .proto file:
 
