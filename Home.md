@@ -2,7 +2,7 @@
 
 protobuf-c is a C binding for Google's [Protocol Buffers](http://code.google.com/p/protobuf/) (aka protobuf) library and code generator.
 
-The overall [[Design|design]] is similar to the C++ structure,
+The overall [design](Design) is similar to the C++ structure,
 except we try to generate as little code as possible.
 
 # Compilation and Installation
@@ -16,12 +16,12 @@ To install into `/usr` like a normal package would, use `--prefix=/usr`.
 
 # Getting Started
 
-It might be easiest to learn with a few [[Examples|examples]].
+It might be easiest to learn with a few [examples](Examples).
 
 To use the system, you should read more
-about [[the code we generate|Generated-Code]].
+about [Generated-Code](the code we generate).
 To understand how the generated code works,
-read about [[the protobuf-c library]]
+read about [the protobuf-c library]
 
 # Status
 
@@ -36,4 +36,4 @@ Some binary compatibility changes are expected until version 1.0 is released; so
 
 # TODO items
 
-Currently, these are in a file called [TODO](https://github.com/lipnitsk/protobuf-c/blob/master/TODO) in the source package.
+Currently, these are in a file called [TODO](https://github.com/protobuf-c/protobuf-c/blob/master/TODO) in the source package.

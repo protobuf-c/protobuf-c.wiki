@@ -16,7 +16,7 @@ Core `protobuf-c` is thread-safe.
 
 Well, if you supply an allocator that you use in multiple threads, it must be thread-safe.  That works fine for the default allocators (presuming that `malloc`, `realloc` and `free` are thread-safe).  If you are providing a custom allocator that you use in multiple threads, it has to be itself thread-safe.
 
-The core of the [[Services]] implementation is thread-safe.  However, most of the burden of thread-safety is thrust upon the implementations of `ProtobufCService`.
+The core of the [services](Services) implementation is thread-safe.  However, most of the burden of thread-safety is thrust upon the implementations of `ProtobufCService`.
 
 # RPC
 
@@ -24,4 +24,4 @@ Of course single-threaded apps are ok.  Many protocols could be implemented with
 
 Another, probably the best, paradigm, is to run `protobuf-c`'s dispatch in a single thread, and allow `protobuf-c` to proxy your response from a different thread.
 
-See our [[RPC Threading]] page for more details.
+See our [RPC Threading] page for more details.
