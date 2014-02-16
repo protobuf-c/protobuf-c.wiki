@@ -1,31 +1,35 @@
-﻿= The Generated Code =
-For each enum, we generate a C enum.
-For each message, we generate a C structure
-which can be cast to a `ProtobufCMessage`.
+﻿The Generated Code
 
-For each enum and message, we generate a descriptor
-object that allows us to implement a kind of reflection
-on the structures.
+- For each enum, we generate a C enum.
+- For each message, we generate a C structure
+- which can be cast to a `ProtobufCMessage`.
+
+For each enum and message, we generate a descriptor object that allows
+us to implement a kind of reflection on the structures.
 
 # Naming and Casing Conventions
 
-- The name of the type for enums and messages and services is camel case (meaning !WordsAreCrammedTogether) except that double-underscores are used to delimit scopes.  For example:
-
-                    package foo.bar;
-                    message BazBah {
-                      required int32 val = 1;
-                      optional string val2 = 2;
-                    }
+- The name of the type for enums and messages and services is camel
+  case (meaning !WordsAreCrammedTogether) except that double-underscores
+  are used to delimit scopes.  For example:
+  ```C
+  package foo.bar;
+  message BazBah {
+    required int32 val = 1;
+    optional string val2 = 2;
+  }
+  ```
   would generate a C type `Foo__Bar__BazBah`.
 
-- Functions and globals are all lowercase, with camel-case words separated by single underscores.  For example:
-
-               Foo__Bar__BazBah *foo__bar__baz_bah__unpack
-                                     (ProtobufCAllocator  *allocator,
-                                      size_t length,
-                                      const uint8_t *data);
+- Functions and globals are all lowercase, with camel-case words
+  separated by single underscores.  For example:
+  ```C
+  Foo__Bar__BazBah *foo__bar__baz_bah__unpack(ProtobufCAllocator  *allocator,
+                                              size_t length,
+                                              const uint8_t *data);
 - Enums values are all uppercase.
-- Stuff we add to your symbol names will also be separated by a double-underscore.  For example, the unpack method above.
+- Stuff we add to your symbol names will also be separated by a
+  double-underscore.  For example, the unpack method above.
 
 # Descriptors
 
