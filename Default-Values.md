@@ -1,4 +1,4 @@
-# Default value handling in protobuf-c.
+Default value handling in protobuf-c.
 
 # Introduction
 
@@ -17,10 +17,12 @@ Strings and bytes have their default values stored as globals;
 occasionally you can use this to see if the value is still the default.
 For example,
 
-    message Foo {
-      required string a = 1 [default = "blah"];
-      required bytes b  = 2 [default = "\0 char"];
-    }
+```protobuf
+message Foo {
+  required string a = 1 [default = "blah"];
+  required bytes b  = 2 [default = "\0 char"];
+}
+```
 
 will yield some exposed globals in the generated C code (from the
 generated header file):
@@ -54,9 +56,11 @@ will only be serialized if the `has_field` flag is set.
 
 So, if you had a message like:
 
-    message Foo {
-      optional int32 a = 1 [default = 42];
-    }
+```protobuf
+message Foo {
+  optional int32 a = 1 [default = 42];
+}
+```
 
 then the corresponding `___INIT` macro would be:
 
