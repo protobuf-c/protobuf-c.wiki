@@ -190,37 +190,39 @@ One important helper type is the `ProtobufCBuffer` which allows you to
 abstract the target of serialization.  The only thing that a buffer has
 is an `append` method:
 
-       ```C
-       struct _ProtobufCBuffer
-       {
-         void (*append)(ProtobufCBuffer     *buffer,
-                        size_t               len,
-                        const unsigned char *data);
-       }
-       ```
+```C
+struct _ProtobufCBuffer
+{
+ void (*append)(ProtobufCBuffer     *buffer,
+                size_t               len,
+                const unsigned char *data);
+}
+```
 
 `ProtobufCBuffer` subclasses are often defined on the stack.
 
 For example, to write to a `FILE*` (a file-pointer from `stdio.h`) you could make:
 
-       ```C
-       typedef struct
-       {
-         ProtobufCBuffer base;     /* 'base' must be first member of Buffer subclass */
-         FILE *fp;
-         protobuf_c_boolean had_error;
-       } BufferAppendToFile
-       static void my_buffer_file_append (ProtobufCBuffer   *buffer,
-                                          unsigned         len,
-                                          const unsigned char *data)
-       {
-         BufferAppendToFile *file_buf = (BufferAppendToFile *) buffer;
-         if (!file_buf->had_error)
-           {
-             if (fwrite (data, len, 1, file_buf->fp) != 1)
-               file_buf->had_error = 1;
-           }
-       }
+```C
+typedef struct
+{
+  ProtobufCBuffer base;     /* 'base' must be first member of Buffer subclass */
+  FILE *fp;
+  protobuf_c_boolean had_error;
+} BufferAppendToFile;
+
+static void my_buffer_file_append(ProtobufCBuffer   *buffer,
+                                  unsigned         len,
+                                  const unsigned char *data)
+{
+  BufferAppendToFile *file_buf = (BufferAppendToFile *) buffer;
+  if (!file_buf->had_error)
+    {
+      if (fwrite (data, len, 1, file_buf->fp) != 1)
+        file_buf->had_error = 1;
+    }
+}
+```
 
 To use this new type of Buffer, you would do something like:
 
