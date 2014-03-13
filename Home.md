@@ -24,7 +24,7 @@ To install into `/usr` like a normal package would, use `--prefix=/usr`.
 It might be easiest to learn with a few [examples](Examples).
 
 To use the system, you should read more
-about [Generated-Code](the code we generate).
+about [the code we generate](Generated-Code).
 To understand how the generated code works,
 read about [the protobuf-c library]
 
