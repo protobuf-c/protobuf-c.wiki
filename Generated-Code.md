@@ -76,7 +76,7 @@ We generate some functions for each message:
 It's a good idea to not modify the unpacked message.  That's because
 we haven't decided exactly whether the message's fields are allocated
 separately or together.  The only thing you can really assume is that
-`free_unpacked()` will always to the right thing with the return value
+`free_unpacked()` will always do the right thing with the return value
 from `unpack()`.
 
 In practice, we will never be allocating memory for required and
