@@ -49,7 +49,7 @@ see the (TODO: find page this should link to).
 To initialize a message for yourself, use the uppercased `__INIT`
 macro: For example: 6ddb2b9f8e4586d0a6ce637981fb5068
 
-This will properly handle [Default_Values default values](libprotobuf_c]).
+This will properly handle [default values](Default-Values).
 
 Sometimes, a function that initializes a message of a give type is useful.
 For that purpose, we provide an `__init()` function
@@ -125,8 +125,7 @@ my_bazbah.val2 = "my string";
 For the definitions of `ProtobufCBuffer` and `ProtobufCAllocator`,
 see the (TODO: find page this should link to).
 
-Finally, note that [Default_Values default-value
-handling](libprotobuf_c]) is a little subtle - it'll probably mostly
+Finally, note that [default-value handling](Default-Values) is a little subtle - it'll probably mostly
 work as you expect (it's mostly modeled after the C++ implementation),
 but it's got a quirk regarding optional string values.  There is no
 "has_field" for a string field.  To determine if a string-field is set
