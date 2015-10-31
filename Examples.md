@@ -2,7 +2,7 @@ A set of easy examples, in lieu of documentation
 
 # Introduction
 
-Examples of using [protobuf-c](http://www.google.com/codesearch/p?hl=en#Cn85FSbHSs0/trunk/Dependencies/protobuf-2.0.3/src/protobuf-c.c&q=protobuf-c&d=4).
+Examples of using [protobuf-c](https://github.com/protobuf-c/protobuf-c).
 
 protobuf-c works by taking a .proto file (which is defined by google's
 [Protocol Buffers](http://code.google.com/apis/protocolbuffers/) library),
