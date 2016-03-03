@@ -51,7 +51,7 @@ macro: For example: 6ddb2b9f8e4586d0a6ce637981fb5068
 
 This will properly handle [default values](Default-Values).
 
-Sometimes, a function that initializes a message of a give type is useful.
+Sometimes, a function that initializes a message of a given type is useful.
 For that purpose, we provide an `__init()` function
 
 ```C
