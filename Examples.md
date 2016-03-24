@@ -355,8 +355,8 @@ Here `DMessage` consists of one or two integers (`a` is one int and required; `b
 int main (int argc, const char * argv[]) 
 {
   Submessage **subs;
-  void *buf,int i;
-  unsigned len;
+  void *buf;
+  unsigned len,i;
   subs = malloc (sizeof (Submessage*) * (argc-1));
   for (i = 1; i < argc; i++)
   {
