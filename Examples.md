@@ -345,7 +345,7 @@ message EMessage {
 }
 ```
 
-Here `DMessage` consists of one or two integers (`a` is one int and required; `b` is one int and optional).
+Here `EMessage` consists of 0 to many `Submessage`s. Each `Submessage` contains exactly one `int`.
   
 ```C
 #include <stdio.h>
