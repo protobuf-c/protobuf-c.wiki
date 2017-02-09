@@ -65,9 +65,9 @@ The server eventually issues a similar 16 byte response:
   - 0: success
   - 1: service failed (ie passed in NULL for the message to the closure)
   - 2: too many pending (client connection has too many pending requests)
-  - method index (same as for request)
-  - message length (same as for request)
-  - request id (same as for request)
+- method index (same as for request)
+- message length (same as for request)
+- request id (same as for request)
 
 # Programmer's Reference (API Documentation)
 
