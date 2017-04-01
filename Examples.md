@@ -215,6 +215,25 @@ Test by piping one program into the next at command line:
     Writing: 6 serialized bytes
     12, 3, 4
 
+
+
+Now here is a more complex example:
+
+```
+message Inner {
+    required int32 a = 1;
+    required int32 b = 2;
+}
+
+message CMessage {
+    repeated Inner c = 1;
+}
+```
+
+This works similarly to the above example, except that `msg.c` is going to expect
+an **array of pointers**.  This means that `msg.c[i]` is expecting **a pointer** to a previously
+allocated `Inner` structure, not a `Inner` structure. 
+
 # Strings
 
 TODO
