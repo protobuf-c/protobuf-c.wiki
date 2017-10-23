@@ -17,9 +17,12 @@ directory in the .tar.gz so you don't need to cut-n-paste.*
 A simple file, `amessage.proto` file following the [language guide](http://code.google.com/apis/protocolbuffers/docs/proto.html):
 
 ```protobuf
+
+syntax = "proto3";
+
 message AMessage {
-  required int32 a=1; 
-  optional int32 b=2;
+  int32 a=1; 
+  int32 b=2;
 }
 ```
 
