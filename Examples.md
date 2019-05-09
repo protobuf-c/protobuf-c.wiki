@@ -187,9 +187,10 @@ int main (int argc, const char * argv[])
 {
   CMessage *msg;
   uint8_t buf[MAX_MSG_SIZE];
+  unsigned i;
   size_t msg_len = read_buffer (MAX_MSG_SIZE, buf);
 
-  msg = cmessage__unpack (NULL, len, buf); // Deserialize the serialized input
+  msg = cmessage__unpack (NULL, msg_len, buf); // Deserialize the serialized input
   if (msg == NULL)
   { // Something failed
     fprintf(stderr, "error unpacking incoming message\n");
