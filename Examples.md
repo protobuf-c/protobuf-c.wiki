@@ -63,7 +63,7 @@ int main (int argc, const char * argv[])
 ```
 
 I left most error handling out for brevity.  Notice:
-- the use of the `A_MESSAGE__INIT` macro to construct the message
+- the use of the `AMESSAGE__INIT` macro to construct the message
 - the `has_b` member corresponds to the optional `b` field -- required
   fields do not have a `has_` member.
 - `amessage__get_packed_size` returns the length of the packed data.
@@ -172,7 +172,7 @@ int main (int argc, const char * argv[])
 ```
 
 I left most error handling out for brevity.  Notice:
-- the use of the `C_MESSAGE__INIT` macro to construct the message
+- the use of the `CMESSAGE__INIT` macro to construct the message
 - the n_XXX member is generated for a repeated field XXX.
 
 On the other hand, if you want to deserialize/unpack a message, try code
@@ -237,7 +237,95 @@ allocated `Inner` structure, not a `Inner` structure.
 
 # Strings
 
-TODO
+Here is a simple file, `dmessage.proto` file:
+
+```protobuf
+message DMessage {
+  repeated string d=1;
+}
+```
+
+Serialize/pack the DMessage as follows:
+
+```C
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include "dmessage.pb-c.h"
+
+int main (int argc, const char * argv[])
+{
+  DMessage msg = DMESSAGE__INIT;  // DMessage (repeated string)
+  void *buf;                      // Buffer to store serialized data
+  unsigned len,i,j,size=0;        // Length of serialized data
+
+  msg.n_d = argc - 1;                      // Save number of repeated strings
+  for (int i = 1; i < argc; i++)
+  { // Find amount of memory to allocate
+      size += ((int)strlen(argv[i]) + 2);
+  }
+  msg.d = malloc (sizeof (char) * size);   // Allocate memory to store string
+  for (j = 0; j < msg.n_d; j++) {
+      msg.d[j] = (char*)argv[j+1];         // Access msg.c[] as array
+  }
+  len = dmessage__get_packed_size (&msg);  // This is calculated packing length
+  buf = malloc (len);                      // Allocate required serialized buffer length
+  dmessage__pack (&msg, buf);              // Pack the data
+
+  fprintf(stderr,"Writing %d serialized bytes\n",len); // See the length of message
+  fwrite (buf, len, 1, stdout);            // Write to stdout to allow direct command line piping
+
+  free (msg.d); // Free storage for repeated string
+  free (buf);   // Free serialized buffer
+  return 0;
+}
+```
+
+I left most error handling and avoided realloc out for brevity.  Notice:
+- the use of the `DMESSAGE__INIT` macro to construct the message
+- the n_XXX member is generated for a repeated field XXX.
+
+On the other hand, if you want to deserialize/unpack a message, try code
+like this:
+
+```C
+#include <stdio.h>
+#include "dmessage.pb-c.h"
+#define MAX_MSG_SIZE  4096
+
+int main (int argc, const char * argv[])
+{
+  DMessage *msg;
+  uint8_t buf[MAX_MSG_SIZE];
+  unsigned i;
+  size_t msg_len = read_buffer(MAX_MSG_SIZE, buf);
+
+  msg = dmessage__unpack (NULL, msg_len, buf); // Deserialize the serialized input
+  if (msg == NULL)
+  { // Something failed
+      fprintf(stderr, "error unpacking incoming message\n");
+      return 1;
+  }
+
+  for (i = 0; i < msg->n_d; i++)
+  { // Iterate through all repeated strings
+      if (i > 0)
+          printf (", ");
+      printf("%s", msg->d[i]);
+  }
+  printf ("\n");
+
+  dmessage__free_unpacked(msg,NULL); // Free the message from unpack()
+  return 0;
+}
+```
+
+Test by piping one program into the next at command line:
+
+    ./dmessage_serialize hello beautiful world | ./dmessage_deserialize
+    Writing 25 serialized bytes
+    hello, beautiful, world
+
 
 # Bytes
 
@@ -249,29 +337,29 @@ TODO
 
 # Constructing Submessages
 
-Here is a simple file, `dmessage.proto` file:
+Here is a simple file, `emessage.proto` file:
 
 ```protobuf
 message Submessage {
   required int32 value=1;
 }
 
-message DMessage {
+message EMessage {
   required Submessage a=1;
   optional Submessage b=2;
 }
 ```
 
-Here `DMessage` consists of one or two integers (`a` is one int and required; `b` is one int and optional).
+Here `EMessage` consists of one or two integers (`a` is one int and required; `b` is one int and optional).
   
-```C
+```
 #include <stdio.h>
 #include <stdlib.h>
-#include "dmessage.pb-c.h"
+#include "emessage.pb-c.h"
 
 int main (int argc, const char * argv[]) 
 {
-  DMessage msg    = DMESSAGE__INIT;   // DMESSAGE
+  EMessage msg    = EMESSAGE__INIT;   // EMESSAGE
   Submessage sub1 = SUBMESSAGE__INIT; // SUBMESSAGE A
   Submessage sub2 = SUBMESSAGE__INIT; // SUBMESSAGE B
   void *buf;
@@ -279,7 +367,7 @@ int main (int argc, const char * argv[])
   
   if (argc != 2 && argc != 3)
   { // Allow one or two integers
-    fprintf(stderr,"usage: dmessage a [b]\n");
+    fprintf(stderr,"usage: emessage a [b]\n");
     return 1;
   }
   sub1.value = atoi (argv[1]); 
@@ -288,9 +376,9 @@ int main (int argc, const char * argv[])
   // NOTE: has_b is not required like amessage, therefore check for NULL on deserialze
   if (argc == 3) { sub2.value = atoi (argv[2]); msg.b = &sub2; } // Point msg.b to sub2 data
   
-  len = dmessage__get_packed_size (&msg); // This is the calculated packing length
+  len = emessage__get_packed_size (&msg); // This is the calculated packing length
   buf = malloc (len);                     // Allocate memory
-  dmessage__pack (&msg, buf);             // Pack msg, including submessages
+  emessage__pack (&msg, buf);             // Pack msg, including submessages
 
   fprintf(stderr,"Writing %d serialized bytes\n",len); // See the length of message
   fwrite (buf, len, 1, stdout);           // Write to stdout to allow direct command line piping
@@ -309,12 +397,12 @@ like this:
 
 ```C
 #include <stdio.h>
-#include "dmessage.pb-c.h"
+#include "emessage.pb-c.h"
 #define MAX_MSG_SIZE 4096
 
 int main (int argc, const char * argv[]) 
 {
-  DMessage *msg;         // DMessage using submessages
+  EMessage *msg;         // EMessage using submessages
   Submessage *sub1,*sub2;// Submessages
   char c; int i=0;       // Data holders
   uint8_t buf[MAX_MSG_SIZE]; // Input data container for bytes
@@ -329,7 +417,7 @@ int main (int argc, const char * argv[])
     buf[i++] = c;
   }
     
-  msg = dmessage__unpack(NULL,i,buf); // Deserialize the serialized input
+  msg = emessage__unpack(NULL,i,buf); // Deserialize the serialized input
   if (msg == NULL)
   { // Something failed
     fprintf(stderr,"error unpacking incoming message\n");
@@ -340,7 +428,7 @@ int main (int argc, const char * argv[])
   if (msg->b != NULL) printf(" b=%d",sub2->value);
   printf("\n");
     
-  dmessage__free_unpacked(msg,NULL);
+  emessage__free_unpacked(msg,NULL);
     
   return 0;
 }
@@ -348,33 +436,33 @@ int main (int argc, const char * argv[])
 
 Test by piping one program into the next at command line:
 
-    ./dmessage_serialize 4 5 | ./dmessage_deserialize 
+    ./emessage_serialize 4 5 | ./emessage_deserialize 
     Writing: 8 serialized bytes
     Received: a=4 b=5
-    ./dmessage_serialize 4 | ./dmessage_deserialize 
+    ./emessage_serialize 4 | ./emessage_deserialize 
     Writing: 4 serialized bytes
     Received: a=4
 
 # Constructing Repeated Submessages
 
-Here is a simple file, `emessage.proto` file:
+Here is a simple file, `fmessage.proto` file:
 
 ```protobuf
 message Submessage {
   required int32 value=1;
 }
 
-message EMessage {
+message FMessage {
   repeated Submessage a=1;
 }
 ```
 
-Here `EMessage` consists of 0 to many `Submessage`s. Each `Submessage` contains exactly one `int`.
+Here `FMessage` consists of 0 to many `Submessage`s. Each `Submessage` contains exactly one `int`.
   
 ```C
 #include <stdio.h>
 #include <stdlib.h>
-#include "dmessage.pb-c.h"
+#include "emessage.pb-c.h"
 
 int main (int argc, const char * argv[]) 
 {
@@ -390,9 +478,9 @@ int main (int argc, const char * argv[])
   }    
   msg.n_a = argc-1;
   msg.a = subs;
-  len = emessage__get_packed_size (&msg); // This is the calculated packing length
+  len = fmessage__get_packed_size (&msg); // This is the calculated packing length
   buf = malloc (len);                     // Allocate memory
-  emessage__pack (&msg, buf);             // Pack msg, including submessages
+  fmessage__pack (&msg, buf);             // Pack msg, including submessages
 
   fprintf(stderr,"Writing %d serialized bytes\n",len); // See the length of message
   fwrite (buf, len, 1, stdout);           // Write to stdout to allow direct command line piping
@@ -414,12 +502,12 @@ like this:
 
 ```C
 #include <stdio.h>
-#include "emessage.pb-c.h"
+#include "fmessage.pb-c.h"
 #define MAX_MSG_SIZE 4096
 
 int main (int argc, const char * argv[]) 
 {
-    EMessage *msg;
+    FMessage *msg;
     char c; int i=0;
     uint8_t buf[MAX_MSG_SIZE]; // Input data container for bytes
     
@@ -433,7 +521,7 @@ int main (int argc, const char * argv[])
         buf[i++] = c;
     }
     
-    msg = emessage__unpack(NULL,i,buf); // Deserialize the serialized input
+    msg = fmessage__unpack(NULL,i,buf); // Deserialize the serialized input
     if (msg == NULL)
     {
         fprintf(stderr,"error unpacking incoming message\n");
@@ -442,7 +530,7 @@ int main (int argc, const char * argv[])
     for (i = 0; i < msg->n_a; i++)
        printf ("%d\n", msg->a[i]->value);
     
-    emessage__free_unpacked(msg,NULL);
+    fmessage__free_unpacked(msg,NULL);
     
     return 0;
 }
@@ -450,11 +538,11 @@ int main (int argc, const char * argv[])
 
 Test by piping one program into the next at command line:
 
-    ./emessage_serialize 4 5 | ./emessage_deserialize 
+    ./fmessage_serialize 4 5 | ./fmessage_deserialize 
     Writing: 8 serialized bytes
     4
     5
-    ./emessage_serialize 4 5 8| ./emessage_deserialize 
+    ./fmessage_serialize 4 5 8| ./fmessage_deserialize 
     4
     5
     8
