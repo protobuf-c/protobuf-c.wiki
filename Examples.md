@@ -340,18 +340,21 @@ Here is a message that can take one of two types:
     Type1 first_possible_type = 1;
     Type2 second_possible_type = 2;
   }
-}```
+}
+```
 
 The default initializer with an undefined message type looks like this:
 
-``` MyOneofMessage msg = VERB__SIM__KINEMATIC_CONTROLS_MESSAGE__INIT;```
+``` MyOneofMessage msg = VERB__SIM__KINEMATIC_CONTROLS_MESSAGE__INIT;
+```
 
 You can specify a type 2 message like this:
 
 ```Type2 type2_msg;
 
 MyOneofMessage msg = {PROTOBUF_C_MESSAGE_INIT(&my_oneof_message__descriptor), \
-    FIRST_POSSIBLE_TYPE, &type_2_msg};```
+    FIRST_POSSIBLE_TYPE, &type_2_msg};
+```
 
 # Constructing Submessages
 
