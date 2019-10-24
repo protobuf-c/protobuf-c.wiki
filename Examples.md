@@ -335,7 +335,7 @@ TODO
 
 Here is a message that can take one of two types:
 
-```
+```protobuf
 message MyOneofMessage {
   oneof message {
     Type1 first_possible_type = 1;
@@ -346,11 +346,13 @@ message MyOneofMessage {
 
 The default initializer with an undefined message type looks like this:
 
-``` MyOneofMessage msg = VERB__SIM__KINEMATIC_CONTROLS_MESSAGE__INIT;```
+```protobuf
+ MyOneofMessage msg = VERB__SIM__KINEMATIC_CONTROLS_MESSAGE__INIT;
+```
 
 You can specify a Type2 message like this:
 
-```
+```protobuf
 Type2 type2_msg;
 
 MyOneofMessage msg = {PROTOBUF_C_MESSAGE_INIT(&my_oneof_message__descriptor), \
