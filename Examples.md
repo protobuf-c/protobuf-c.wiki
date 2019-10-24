@@ -345,10 +345,9 @@ Here is a message that can take one of two types:
 
 The default initializer with an undefined message type looks like this:
 
-``` MyOneofMessage msg = VERB__SIM__KINEMATIC_CONTROLS_MESSAGE__INIT;
-```
+``` MyOneofMessage msg = VERB__SIM__KINEMATIC_CONTROLS_MESSAGE__INIT;```
 
-You can specify a type 2 message like this:
+You can specify a Type2 message like this:
 
 ```Type2 type2_msg;
 
