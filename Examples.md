@@ -335,7 +335,8 @@ TODO
 
 Here is a message that can take one of two types:
 
-```message MyOneofMessage {
+```
+message MyOneofMessage {
   oneof message {
     Type1 first_possible_type = 1;
     Type2 second_possible_type = 2;
@@ -349,7 +350,8 @@ The default initializer with an undefined message type looks like this:
 
 You can specify a Type2 message like this:
 
-```Type2 type2_msg;
+```
+Type2 type2_msg;
 
 MyOneofMessage msg = {PROTOBUF_C_MESSAGE_INIT(&my_oneof_message__descriptor), \
     SECOND_POSSIBLE_TYPE, &type_2_msg};
