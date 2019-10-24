@@ -347,7 +347,7 @@ message MyOneofMessage {
 The default initializer with an undefined message type looks like this:
 
 ```protobuf
- MyOneofMessage msg = VERB__SIM__KINEMATIC_CONTROLS_MESSAGE__INIT;
+ MyOneofMessage msg = MY_ONEOF_MESSAGE__INIT;
 ```
 
 You can specify a Type2 message like this:
