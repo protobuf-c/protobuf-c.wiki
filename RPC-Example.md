@@ -50,8 +50,8 @@ service DirLookup {
 #include <string.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "generated-code/test.pb-c.h"
-#include <google/protobuf-c/protobuf-c-rpc.h>
+#include "test.pb-c.h"
+#include <protobuf-c-rpc/protobuf-c-rpc.h>
 
 static unsigned database_size;
 static Foo__Person *database;		/* sorted by name */
@@ -303,7 +303,7 @@ int main(int argc, char**argv)
   server = protobuf_c_rpc_server_new (address_type, name, (ProtobufCService *) &the_dir_lookup_service, NULL);
 
   for (;;)
-    protobuf_c_dispatch_run (protobuf_c_dispatch_default ());
+    protobuf_c_rpc_dispatch_run (protobuf_c_dispatch_default ());
   return 0;
 }
 ```
@@ -317,8 +317,8 @@ int main(int argc, char**argv)
 #include <string.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "generated-code/test.pb-c.h"
-#include <google/protobuf-c/protobuf-c-rpc.h>
+#include "test.pb-c.h"
+#include <protobuf-c-rpc/protobuf-c-rpc.h>
 
 static void
 die (const char *format, ...)
@@ -445,7 +445,7 @@ int main(int argc, char**argv)
 
   fprintf (stderr, "Connecting... ");
   while (!protobuf_c_rpc_client_is_connected (client))
-    protobuf_c_dispatch_run (protobuf_c_dispatch_default ());
+    protobuf_c_rpc_dispatch_run (protobuf_c_rpc_dispatch_default ());
   fprintf (stderr, "done.\n");
 
   for (;;)
@@ -462,7 +462,7 @@ int main(int argc, char**argv)
       query.name = buf;
       foo__dir_lookup__by_name (service, &query, handle_query_response, &is_done);
       while (!is_done)
-        protobuf_c_dispatch_run (protobuf_c_dispatch_default ());
+        protobuf_c_rpc_dispatch_run (protobuf_c_rpc_dispatch_default ());
     }
   return 0;
 }
@@ -499,7 +499,6 @@ And it will respond, (as given in the `example.database` file):
 
 ## Where is this code?
 
-In the distribution as `src/test/test.proto`,
-`src/test/example-server.c` and `src/test/example-client.c`.
+[Directory Lookup example](https://github.com/protobuf-c/protobuf-c-rpc/tree/master/example/dirlookup)
 
-TODO: link to code in git.
+Other examples are [here](https://github.com/protobuf-c/protobuf-c-rpc/tree/master/example)
