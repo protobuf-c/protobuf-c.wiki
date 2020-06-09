@@ -376,7 +376,7 @@ message EMessage {
 
 Here `EMessage` consists of one or two integers (`a` is one int and required; `b` is one int and optional).
   
-```
+```C
 #include <stdio.h>
 #include <stdlib.h>
 #include "emessage.pb-c.h"
