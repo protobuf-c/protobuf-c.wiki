@@ -486,10 +486,11 @@ Here `FMessage` consists of 0 to many `Submessage`s. Each `Submessage` contains 
 ```C
 #include <stdio.h>
 #include <stdlib.h>
-#include "emessage.pb-c.h"
+#include "fmessage.pb-c.h"
 
 int main (int argc, const char * argv[]) 
 {
+  FMessage msg = FMESSAGE__INIT;
   Submessage **subs;
   void *buf;
   unsigned len,i;
