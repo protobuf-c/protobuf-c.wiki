@@ -356,7 +356,7 @@ You can specify a Type2 message like this:
 Type2 type2_msg;
 
 MyOneofMessage msg = {PROTOBUF_C_MESSAGE_INIT(&my_oneof_message__descriptor), \
-    SECOND_POSSIBLE_TYPE, &type_2_msg};
+    SECOND_POSSIBLE_TYPE, {&type_2_msg}};
 ```
 
 # Constructing Submessages
