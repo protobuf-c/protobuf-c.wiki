@@ -8,9 +8,9 @@ protobuf-c works by taking a .proto file (which is defined by google's
 [Protocol Buffers](http://code.google.com/apis/protocolbuffers/) library),
 and generating both .h and .c files for use in C programs.
 
-*Warning (insert guy shoveling pic):  this page is partial, incomplete
-and the code is untested.  Eventually I plan to make an "examples"
-directory in the .tar.gz so you don't need to cut-n-paste.*
+<img alt="guy shoveling" align="left" src="https://images.unsplash.com/photo-1581996039729-2fc80df5c7ef?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&h=200&q=80">
+Warning:  this page is partial, incomplete and the code is untested.  Eventually I plan to make an "examples" directory in the .tar.gz so you don't need to cut-n-paste.
+<br clear="left"/>
 
 # Simple complete example
 
