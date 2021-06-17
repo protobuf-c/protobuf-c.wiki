@@ -257,14 +257,10 @@ int main (int argc, const char * argv[])
 {
   DMessage msg = DMESSAGE__INIT;  // DMessage (repeated string)
   void *buf;                      // Buffer to store serialized data
-  unsigned len,i,j,size=0;        // Length of serialized data
+  unsigned len,i,j;               // Length of serialized data
 
   msg.n_d = argc - 1;                      // Save number of repeated strings
-  for (int i = 1; i < argc; i++)
-  { // Find amount of memory to allocate
-      size += ((int)strlen(argv[i]) + 2);
-  }
-  msg.d = malloc (sizeof (char) * size);   // Allocate memory to store string
+  msg.d = malloc (sizeof (char*) * msg.n_d);   // Allocate memory to store strings
   for (j = 0; j < msg.n_d; j++) {
       msg.d[j] = (char*)argv[j+1];         // Access msg.c[] as array
   }
