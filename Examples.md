@@ -324,12 +324,80 @@ Test by piping one program into the next at command line:
 
 
 # Bytes
+Here is a simple file, `dmessage.proto` file:
 
-TODO
+```protobuf
+syntax = "proto3";
+
+message DMessage {
+  bytes name=1;
+  bytes value=2;
+}
+```
+Serialize/pack the DMessage as follows:
+
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include "dmessage.pb-c.h"
+
+#ifndef ARRAY_SIZE
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr)[0])
+#endif
+
+int main(int argc, const char * argv[])
+{
+    size_t i = 0;
+    uint32_t len = 0;
+    DMessage msg;
+
+    uint8_t name[] = {0x78, 0x28, 0x33, 0x75, 0x22, 0x90, 0x11};
+    uint8_t value[] = {0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF};
+
+    dmessage__init(&msg);
+
+    msg.name.len = sizeof(name);
+    msg.name.data = name;
+
+    msg.value.len = sizeof(value);
+    msg.value.data = value;
+
+    //pack message
+    len = dmessage__get_packed_size(&msg);
+    printf("packed size:%u Byte\n\n", len);
+    uint8_t *buffer = (uint8_t *)calloc(len, sizeof(char));
+    dmessage__pack(&msg, buffer);
+
+    //--------------------------------------------------------------------------//
+
+    //unpack message
+    DMessage *msg1 = dmessage__unpack(NULL, len, buffer);
+
+    printf("name:\n");
+    for(i = 0; i < msg1->name.len; i++)
+    {
+        printf("%02X", msg1->name.data[i] & 0xFF);
+    }
+    printf("\n");
+
+    printf("value:\n");
+    for(i = 0; i < msg1->value.len; i++)
+    {
+        printf("%02X", msg1->value.data[i] & 0xFF);
+    }
+    printf("\n");
+
+    free(buffer);
+    dmessage__free_unpacked(msg1, NULL);
+    return 0;
+}
+```
 
 # Oneofs
 
-Here is a message that can take oneof in proto3 syntax:
+Here is a simple file, `dmessage.proto` file demonstrate oneof usage:
 
 ```protobuf
 syntax = "proto3";
@@ -348,6 +416,9 @@ message DMessage {
   }
 }
 ```
+
+Serialize/pack the DMessage as follows:
+
 ```C
 #include <stdio.h>
 #include <stdlib.h>
