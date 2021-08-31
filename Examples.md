@@ -329,30 +329,112 @@ TODO
 
 # Oneofs
 
-Here is a message that can take one of two types:
+Here is a message that can take oneof in proto3 syntax:
 
 ```protobuf
-message MyOneofMessage {
-  oneof message {
-    Type1 first_possible_type = 1;
-    Type2 second_possible_type = 2;
+syntax = "proto3";
+
+message DMessage {
+  repeated string d=1;
+  oneof oneofName {
+    string name = 2;
+  }
+  oneof oneofValue{
+    string value = 3;
+  }
+  oneof oneofInteger{
+    int32 a = 4;
+    int32 b = 5;
   }
 }
 ```
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include "dmessage.pb-c.h"
 
-The default initializer with an undefined message type looks like this:
+#ifndef ARRAY_SIZE
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr)[0])
+#endif
 
-```protobuf
- MyOneofMessage msg = MY_ONEOF_MESSAGE__INIT;
-```
+int main(int argc, const char * argv[])
+{
+    size_t i = 0;
+    uint32_t len = 0;
+    DMessage msg;
 
-You can specify a Type2 message like this:
+    char *array[] =
+    {
+        "foobar2000 is an advanced freeware audio player for the Windows platform.",
+        "foobar2000 v1.6.7 final has been released."
+    };
 
-```protobuf
-Type2 type2_msg;
+    dmessage__init(&msg);
 
-MyOneofMessage msg = {PROTOBUF_C_MESSAGE_INIT(&my_oneof_message__descriptor), \
-    SECOND_POSSIBLE_TYPE, {&type_2_msg}};
+    msg.n_d = ARRAY_SIZE(array);
+    msg.d = (char **)calloc(msg.n_d * sizeof(char *), sizeof(char));
+    for(i = 0; i < ARRAY_SIZE(array); i++)
+    {
+        msg.d[i] = array[i];
+    }
+
+    // sender not set name field
+    msg.oneof_name_case = DMESSAGE__ONEOF_NAME__NOT_SET;
+    msg.name = "hello";
+
+    // sender set value field
+    msg.oneof_value_case = DMESSAGE__ONEOF_VALUE_VALUE;
+    msg.value = "world";
+
+    // sender set int b field
+    msg.oneof_integer_case = DMESSAGE__ONEOF_INTEGER_B;
+    msg.b = 7805;
+
+    //pack message
+    len = dmessage__get_packed_size(&msg);
+    printf("packed size:%u Byte\n\n", len);
+    uint8_t *buffer = (uint8_t *)calloc(len, sizeof(char));
+    dmessage__pack(&msg, buffer);
+    free(msg.d);
+
+    //--------------------------------------------------------------------------//
+
+    //unpack message
+    DMessage *msg1 = dmessage__unpack(NULL, len, buffer);
+
+    for(i = 0; i < msg1->n_d; i++)
+    {
+        printf("msg1[%zu]:%s\n", i, msg1->d[i]);
+    }
+
+    // check name field presence or not
+    if(msg1->oneof_name_case == DMESSAGE__ONEOF_NAME_NAME)
+    {
+        printf("name:%s\n", msg1->name);
+    }
+
+    // check value field presence or not
+    if(msg1->oneof_value_case == DMESSAGE__ONEOF_VALUE_VALUE)
+    {
+        printf("value:%s\n", msg1->value);
+    }
+
+    // check a or b field presence
+    if(msg1->oneof_integer_case == DMESSAGE__ONEOF_INTEGER_A)
+    {
+        printf("int a:%d\n", msg1->a);
+    }
+    else if(msg1->oneof_integer_case == DMESSAGE__ONEOF_INTEGER_B)
+    {
+        printf("int b:%d\n", msg1->b);
+    }
+
+    free(buffer);
+    dmessage__free_unpacked(msg1, NULL);
+    return 0;
+}
 ```
 
 # Constructing Submessages
