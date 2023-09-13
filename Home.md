@@ -38,8 +38,8 @@ read about [the protobuf-c library]
 
 # Caveats
 
-Some binary compatibility changes are expected until version 1.0 is
-released; so make sure you are linking to the protobuf-c that corresponds
+Some binary compatibility changes are expected in pre-1.0 versions and by definition
+between major releases; so make sure you are linking to the protobuf-c that corresponds
 to the generated code you are using!
 
 # TODO items
