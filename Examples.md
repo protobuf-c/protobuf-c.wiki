@@ -67,7 +67,7 @@ I left most error handling out for brevity.  Notice:
 - the `has_b` member corresponds to the optional `b` field -- required
   fields do not have a `has_` member.
 - `amessage__get_packed_size` returns the length of the packed data.
-- `a_message__pack` serializes the message.
+- `amessage__pack` serializes the message.
 
 On the other hand, to deserialize/unpack a message, try code like this:
 
