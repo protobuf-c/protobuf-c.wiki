@@ -173,7 +173,7 @@ int main (int argc, const char * argv[])
 
 I left most error handling out for brevity.  Notice:
 - the use of the `CMESSAGE__INIT` macro to construct the message
-- the n_XXX member is generated for a repeated field XXX.
+- the `n_XXX` member is generated for a repeated field `XXX`, in this case `n_c` for the field `c`.
 
 On the other hand, if you want to deserialize/unpack a message, try code
 like this:
