@@ -322,6 +322,8 @@ Test by piping one program into the next at command line:
     Writing 25 serialized bytes
     hello, beautiful, world
 
+Note that 'has' fields are not generated for optional strings. To test for a string, check the field for NULL.
+
 
 # Bytes
 Here is a simple file, `dmessage.proto` file:
